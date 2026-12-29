@@ -1,4 +1,5 @@
 import { chainId, rpcEndpoint } from "./qrl.js";
+import { RC1_CHAIN_ID, RC1_EXPLORER_URL, RC1_RPC_URL } from "./wallet.js";
 
 export function readNetworkDefaults() {
   const endpoint = import.meta.env.VITE_QRL_RPC_URL?.trim();
@@ -6,8 +7,8 @@ export function readNetworkDefaults() {
   const explorer = import.meta.env.VITE_QRL_EXPLORER_URL?.trim();
 
   return {
-    endpoint: endpoint ? rpcEndpoint(endpoint) : "",
-    chainId: expectedChain ? chainId(expectedChain) : "",
-    explorer: explorer ? rpcEndpoint(explorer) : "",
+    endpoint: rpcEndpoint(endpoint || RC1_RPC_URL),
+    chainId: chainId(expectedChain || RC1_CHAIN_ID),
+    explorer: rpcEndpoint(explorer || RC1_EXPLORER_URL),
   };
 }
