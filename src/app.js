@@ -1,6 +1,6 @@
 import "./style.css";
 import { readNetworkDefaults } from "./config.js";
-import { accountPermission, chainSwitch, QRL_TRANSFER_GAS, readMethods, readRequest, signMessage } from "./wallet.js";
+import { accountPermission, chainSwitch, readMethods, readRequest, signMessage } from "./wallet.js";
 import {
   canonicalAddress, chainId, formatQrl, parseQrl, parseQuantity, quantity, rpc, rpcEndpoint,
 } from "./qrl.js";
@@ -366,8 +366,7 @@ byId("token-method").addEventListener("change", ({ target }) => {
 
 async function reviewTransaction(transaction, details, deployment = false) {
   status("submission-status");
-  const gas = transaction.to && !transaction.data ? BigInt(QRL_TRANSFER_GAS)
-    : parseQuantity(await providerRequest("qrl_estimateGas", [transaction]));
+  const gas = parseQuantity(await providerRequest("qrl_estimateGas", [transaction]));
   reviewed = {
     connection: active,
     settings,

@@ -1,7 +1,6 @@
 export const RC1_RPC_URL = "https://rc1-rpc.qrl.dev:8545";
 export const RC1_CHAIN_ID = "0x7e7e";
 export const RC1_EXPLORER_URL = "https://explorer.qrl.dev";
-export const QRL_TRANSFER_GAS = "0x5208";
 
 export const readMethods = [
   "qrl_accounts",
